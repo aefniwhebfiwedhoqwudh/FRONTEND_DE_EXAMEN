@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Producto</title>
+</head>
+<body>
+    <h1>¿Estás seguro de eliminar este producto?</h1>
+    <p id="info-producto"></p>
+    <button onclick="confirmarEliminar()">Sí, Eliminar</button>
+    <a href="index.html">No, Volver</a>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+
+        function confirmarEliminar() {
+            fetch(`http://localhost:3000/productos/${id}`, {
+                method: 'DELETE' 
+            })
+            .then(() => window.location.href = "index.html");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Producto</title>
+</head>
+<body>
+    <h1>Modificar Producto</h1>
+    <form id="form-editar">
+        <input type="text" id="nombre" required><br><br>
+        <input type="text" id="descripcion" required><br><br>
+        <input type="number" id="precio" step="0.01" required><br><br>
+        <input type="number" id="stock" required><br><br>
+        <button type="submit">Actualizar</button>
+        <a href="index.html">Cancelar</a>
+    </form>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+
+        // Cargar datos actuales [cite: 68]
+        fetch(`http://localhost:3000/productos/${id}`)
+            .then(res => res.json())
+            .then(p => {
+                document.getElementById('nombre').value = p.nombre;
+                document.getElementById('descripcion').value = p.descripcion;
+                document.getElementById('precio').value = p.precio;
+                document.getElementById('stock').value = p.stock;
+            });
+
+        document.getElementById('form-editar').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                nombre: document.getElementById('nombre').value,
+                descripcion: document.getElementById('descripcion').value,
+                precio: parseFloat(document.getElementById('precio').value),
+                stock: parseInt(document.getElementById('stock').value)
+            };
+
+            fetch(`http://localhost:3000/productos/${id}`, {
+                method: 'PUT', 
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(() => window.location.href = "index.html");
+        });
+    </script>
+</body>
+</html>

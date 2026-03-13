@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Productos</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 5px 10px; text-decoration: none; border-radius: 3px; }
+        .btn-add { background: rgb(255, 73, 73); color: white; }
+        .btn-edit { background: blue; color: white; }
+        .btn-delete { background: red; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Gestión de Productos - Tabla 33</h1>
+    <a href="crear.html" class="btn btn-add">Agregar Nuevo Producto</a> <br><br>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-productos">
+            </tbody>
+    </table>
+
+    <script>
+        const API_URL = "http://localhost:3000/productos"; 
+
+        function cargarProductos() {
+            fetch(API_URL) 
+                .then(res => res.json())
+                .then(productos => {
+                    const tabla = document.getElementById('tabla-productos');
+                    tabla.innerHTML = "";
+                    productos.forEach(p => {
+                        tabla.innerHTML += `
+                            <tr>
+                                <td>${p.id}</td>
+                                <td>${p.nombre}</td>
+                                <td>${p.descripcion}</td>
+                                <td>$${p.precio}</td>
+                                <td>${p.stock}</td>
+                                <td>
+                                    <a href="editar.html?id=${p.id}" class="btn btn-edit">Editar</a>
+                                    <a href="eliminar.html?id=${p.id}" class="btn btn-delete">Eliminar</a>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                });
+        }
+        cargarProductos();
+    </script>
+</body>
+</html>
